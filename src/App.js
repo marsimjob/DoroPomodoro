@@ -1,50 +1,59 @@
-import { useState, useEffect, use } from 'react';
 import './App.css';
-import doroImage from './doro.png';
+import { useState } from 'react';
+import Timer from './components/Timer';
+import Settings from './components/Settings';
 
 function App() {
- const secondsTimesMinutes = (60 * 25);
- const [timeLeft, setTimeLeft] = useState(secondsTimesMinutes);
- const [isActive, setActive] = useState(false);
- const [dorosEarned, SetDoroEarned] = useState(0);
- 
-  function clickDoro()
-  {
-    setActive(!isActive);
-  }
+    const [workTime, setWorkTime] = useState(60 * 25);
+    const [breakTime, setBreakTime] = useState(60 * 5);
+    const [timeLeft, setTimeLeft] = useState(workTime);
+    const [isActive, setActive] = useState(false);
+    const [dorosEarned, setDorosEarned] = useState(0);
+    const [showSettings, setShowSettings] = useState(false);
 
+    function addDoro() {
+        setDorosEarned(prev => (prev + 1) > 5 ? 0 : prev + 1);
+    }
 
-function formatTime() {
-  // Removes any decimal by rounding it down
-  const minutes = Math.floor(timeLeft / 60);
-  
-  /* Using modulo to get the leftover of time left to seconds 
-     EXAMPLE: 
-     95 % 60 gives me 1 minute (60 seconds) and 35 seconds left
-     139 % 60 would give 2 minutes (120 seconds) and 19 seconds left */
-  const seconds = timeLeft % 60;
+    function resetDoros() {
+        setDorosEarned(0);
+    }
 
-  return `${minutes}:${seconds.toString().padStart(2, '0')}`;
-}
-
-  return (
-    <div className = "App">
-      <img  className= "doro-image"
-       src={doroImage}
-      alt = "Doro"
-      onclick = {clickDoro}
-      />
-       {isActive && (
-        <div className="timer-display">
-          {formatTime()}
+    return (
+        <div className="App">
+            <header className="app-header">
+                <h1>DoroPomodoro</h1>
+            </header>
+            <div className="app-frame">
+                <Timer
+                    workTime={workTime}
+                    breakTime={breakTime}
+                    setTimeLeft={setTimeLeft}
+                    timeLeft={timeLeft}
+                    setActive={setActive}
+                    isActive={isActive}
+                    addDoro={addDoro}
+                    dorosEarned={dorosEarned}
+                />
+                {!isActive && (
+                    <button
+                        className="settings-toggle-button"
+                        onClick={() => setShowSettings(!showSettings)}
+                    >
+                        {showSettings ? 'Hide Settings' : 'Settings'}
+                    </button>
+                )}
+                {!isActive && showSettings && (
+                    <Settings
+                        workTime={workTime}
+                        breakTime={breakTime}
+                        setWorkTime={setWorkTime}
+                        setBreakTime={setBreakTime}
+                        resetDoros={resetDoros}
+                    />
+                )}
+            </div>
         </div>
-      )}
-      
-      <div className="doros-earned">
-        Doros Earned: {dorosEarned}
-      </div>
-    </div>
-  );
+    );
 }
-
 export default App;

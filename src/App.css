@@ -1,47 +1,257 @@
+/* Import a bubbly font */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+
+/* Main App - lighter pink background */
 .App {
-  background-color: #FFB6C1;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: Arial, sans-serif;
+    background-color: #ffe4ec;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    gap: 20px;
 }
 
-h1 {
-  color: white;
-  margin-bottom: 30px;
+/* Bubbly Header */
+.app-header {
+    text-align: center;
 }
 
+    .app-header h1 {
+        font-family: 'Fredoka One', cursive;
+        font-size: 52px;
+        color: white;
+        text-shadow: 3px 3px 0px #ff8fab, -1px -1px 0px #ff8fab, 1px -1px 0px #ff8fab, -1px 1px 0px #ff8fab;
+        letter-spacing: 2px;
+    }
+
+/* Main Frame - pink instead of white */
+.app-frame {
+    background-color: #ffb6c1;
+    border-radius: 50px;
+    box-shadow: 0px 10px 40px rgba(255, 100, 140, 0.4), inset 0px 2px 8px rgba(255, 255, 255, 0.4);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    min-width: 420px;
+}
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main App */
+.App {
+    background-color: #FFB6C1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    gap: 20px;
+}
+
+/* Removes my cursoo*/
+* {
+    outline: none;
+    user-select: none;
+}
+/* Doro Image */
 .doro-image {
-  width: 200px;
-  height: 200px;
-  object-fit: contain;
-  cursor: pointer;
-  transition: transform 0.2s;
+    width: 400px;
+    height: 400px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.2s;
 }
 
-.doro-image:hover {
-  transform: scale(1.05);
-}
+    .doro-image:hover {
+        transform: scale(1.05);
+    }
 
-.doro-image:active {
-  transform: scale(0.95);
-}
+    .doro-image:active {
+        transform: scale(0.95);
+    }
 
+/* Timer Display */
 .timer-display {
-  margin-top: 20px;
-  font-size: 48px;
-  font-weight: bold;
-  color: white;
-  background-color: rgba(255, 255, 255, 0.3);
-  padding: 20px 40px;
-  border-radius: 15px;
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+    background-color: rgba(255, 100, 140, 0.25);
+    padding: 20px 40px;
+    border-radius: 15px;
+}
+/* Earned Doros */
+.doros-earned {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
 }
 
-.doros-earned {
-  margin-top: 20px;
-  font-size: 24px;
-  color: white;
-  font-weight: bold;
+    .doros-earned h1 {
+        color: white;
+    }
+
+.earned-doro {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+.earned-card {
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+    width: 350px;
+    overflow: hidden;
+}
+
+.earned-header {
+    background-color: #C8A2C8;
+    padding: 15px 20px;
+    text-align: center;
+}
+
+    .earned-header h1 {
+        color: white;
+        margin: 0;
+        font-size: 24px;
+    }
+
+.earned-body {
+    padding: 25px;
+    display: flex;
+    flex-direction: row; /* lines the doros up horizontally */
+    justify-content: center;
+    gap: 10px;
+}
+
+.earned-doro {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+.settings-toggle-button {
+    background-color: #ff8fab;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+    .settings-toggle-button:hover {
+        background-color: #ff6b8a;
+    }
+
+    .settings-toggle-button:active {
+        transform: scale(0.95);
+    }
+/* Settings Card */
+.settings-card {
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+    width: 350px;
+    overflow: hidden;
+}
+
+.settings-header {
+    background-color: #ff8fab;
+    padding: 15px 20px;
+    text-align: center;
+}
+
+    .settings-header h1 {
+        color: white;
+        margin: 0;
+        font-size: 24px;
+    }
+
+.settings-body {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Each label + input row */
+.setting-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+    .setting-item label {
+        color: #ff8fab;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .setting-item input {
+        width: 80px;
+        padding: 8px 14px;
+        border: 2px solid #ffb6c1;
+        border-radius: 999px;
+        font-size: 15px;
+        text-align: center;
+        color: #ff8fab;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+        .setting-item input:focus {
+            border-color: #ff8fab;
+        }
+
+        /* Hide the number input arrows */
+        .setting-item input::-webkit-outer-spin-button,
+        .setting-item input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+/* Reset Button */
+.reset-button {
+    margin-top: 5px;
+    width: 100%;
+    padding: 10px;
+    background-color: #ffb6c1;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+    .reset-button:hover {
+        background-color: #ff8fab;
+    }
+
+    .reset-button:active {
+        transform: scale(0.97);
+    }
+.app-frame {
+    background-color: white;
+    border-radius: 30px;
+    box-shadow: 0px 8px 30px rgba(255, 143, 171, 0.4);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    min-width: 420px;
 }
