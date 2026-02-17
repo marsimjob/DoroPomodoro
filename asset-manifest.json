@@ -1,0 +1,18 @@
+{
+  "files": {
+    "main.css": "/DoroPomodoro/static/css/main.695f2c50.css",
+    "main.js": "/DoroPomodoro/static/js/main.a6b47e4c.js",
+    "static/js/453.499e7005.chunk.js": "/DoroPomodoro/static/js/453.499e7005.chunk.js",
+    "static/media/doro.png": "/DoroPomodoro/static/media/doro.9edef785add7715877ca.png",
+    "static/media/EarnedDoroActive.png": "/DoroPomodoro/static/media/EarnedDoroActive.2f756174fd1ed7f64f14.png",
+    "static/media/EarnedDoroDeActive.png": "/DoroPomodoro/static/media/EarnedDoroDeActive.d7bdc0ddda54b2e582c4.png",
+    "index.html": "/DoroPomodoro/index.html",
+    "main.695f2c50.css.map": "/DoroPomodoro/static/css/main.695f2c50.css.map",
+    "main.a6b47e4c.js.map": "/DoroPomodoro/static/js/main.a6b47e4c.js.map",
+    "453.499e7005.chunk.js.map": "/DoroPomodoro/static/js/453.499e7005.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.695f2c50.css",
+    "static/js/main.a6b47e4c.js"
+  ]
+}
